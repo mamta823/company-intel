@@ -24,7 +24,8 @@ function redactUrl(url: string): string {
   }
 }
 
-function record(call: ApiCall) {
+/** Adds one call to the current request's log and prints it. Used by fetchJson and the Claude provider. */
+export function record(call: ApiCall) {
   callLog.getStore()?.push(call);
   const status = call.status ?? "ERR";
   console.log(`[api] ${call.provider} ${call.method} ${call.url} -> ${status} (${call.duration_ms}ms)${call.error ? ` ${call.error}` : ""}`);

@@ -11,6 +11,8 @@ const EXTRACT_SCHEMA = {
     company_name: { type: "string", description: "Official or commonly used company name" },
     ceo: { type: "string", description: "Full name of the CEO / Chief Executive Officer / Managing Director" },
     cto: { type: "string", description: "Full name of the CTO / Chief Technology Officer" },
+    founder: { type: "string", description: "Full name(s) of the company founder(s) or co-founders, comma-separated" },
+    founded: { type: "string", description: "Year the company was founded or established, four digits (e.g. 2015)" },
     company_working: {
       type: "string",
       description: "One short sentence: what the company does, its business activities and industry",
@@ -69,7 +71,7 @@ export interface WebsiteScanResult {
 
 /**
  * Step 2 + 3 of the workflow: scan the homepage plus up to three About/Contact/Team
- * pages, extract the seven fields and look for a LinkedIn company URL.
+ * pages, extract the company fields and look for a LinkedIn company URL.
  */
 export async function scanWebsite(apiKey: string, inputUrl: string): Promise<WebsiteScanResult> {
   const warnings: string[] = [];

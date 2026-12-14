@@ -2,6 +2,8 @@ export const FIELD_KEYS = [
   "company_name",
   "ceo",
   "cto",
+  "founder",
+  "founded",
   "company_working",
   "address",
   "email",
@@ -14,18 +16,25 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
   company_name: "Company name",
   ceo: "CEO",
   cto: "CTO",
+  founder: "Founder",
+  founded: "Founded",
   company_working: "Company working",
   address: "Address",
   email: "Email",
   phone: "Phone",
 };
 
-/** The seven fields, each possibly missing. */
+/** The compared fields, each possibly missing. */
 export type CompanyFields = Record<FieldKey, string | null>;
 
 export type FieldStatus = "match" | "mismatch" | "review" | "not_available";
 
-export type ExternalSourceType = "apollo" | "serpapi";
+/** manual = Firecrawl + Crustdata/SerpAPI; claude / chatgpt = that AI reads the site and searches the web. */
+export type CrawlMethod = "manual" | "claude" | "chatgpt";
+
+export const CRAWL_METHODS = ["manual", "claude", "chatgpt"] as const satisfies readonly CrawlMethod[];
+
+export type ExternalSourceType = "crustdata" | "serpapi" | "claude" | "chatgpt";
 
 export interface SourceDataset {
   fields: CompanyFields;
@@ -69,6 +78,8 @@ export interface EnrichmentResult {
   external: SourceDataset;
   linkedin_url: string | null;
   external_source_type: ExternalSourceType;
+  /** Which crawling method produced this result. */
+  method: CrawlMethod;
   fields: FieldComparison[];
   comparison: ComparisonSummary;
   /** Non-fatal problems, e.g. one provider failed. */
@@ -84,6 +95,8 @@ export function emptyFields(): CompanyFields {
     company_name: null,
     ceo: null,
     cto: null,
+    founder: null,
+    founded: null,
     company_working: null,
     address: null,
     email: null,

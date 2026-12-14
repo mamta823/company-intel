@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Company Intelligence — Test",
-  description: "Firecrawl + Apollo + SerpAPI enrichment and match score",
+  description: "Firecrawl + Crustdata + SerpAPI enrichment and match score",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -11,7 +11,7 @@ import {
 /* ---------- normalizers ---------- */
 
 const COMPANY_SUFFIXES =
-  /\b(private|pvt|limited|ltd|llc|llp|inc|incorporated|corp|corporation|co|company|gmbh|plc|sa|ag|technologies|technology|tech|solutions|services|group)\b\.?/g;
+  /\b(private|pvt|pty|proprietary|limited|ltd|llc|llp|inc|incorporated|corp|corporation|co|company|gmbh|plc|sa|ag|technologies|technology|tech|solutions|services|group)\b\.?/g;
 
 const STOP_WORDS = new Set([
   "and", "the", "of", "for", "a", "an", "in", "to", "with", "on", "is", "are", "we", "our", "its", "it",
@@ -57,6 +57,26 @@ function comparePerson(a: string, b: string): FieldStatus {
   return "mismatch";
 }
 
+/** Founders may be a list ("Ann Lee, Bo Chan"): match when every name in the shorter list is in the other. */
+function compareFounders(a: string, b: string): FieldStatus {
+  const split = (s: string) => s.split(/\s*(?:,|&|\band\b|;)\s*/i).map((n) => n.trim()).filter(Boolean);
+  const [xs, ys] = [split(a), split(b)];
+  const [short, long] = xs.length <= ys.length ? [xs, ys] : [ys, xs];
+  const found = short.map((n) => long.map((m) => comparePerson(n, m))).map((r) =>
+    r.includes("match") ? "match" : r.includes("review") ? "review" : "mismatch",
+  );
+  if (found.every((f) => f === "match")) return "match";
+  return found.some((f) => f !== "mismatch") ? "review" : "mismatch";
+}
+
+/** Compares the four-digit year only ("Founded in 2022" vs "2022"). */
+function compareFounded(a: string, b: string): FieldStatus {
+  const year = (s: string) => s.match(/\b(1[6-9]|20)\d{2}\b/)?.[0];
+  const [x, y] = [year(a), year(b)];
+  if (!x || !y) return "review";
+  return x === y ? "match" : "mismatch";
+}
+
 function compareWorking(a: string, b: string): FieldStatus {
   const o = overlap(tokens(a), tokens(b));
   if (o >= 0.5) return "match";
@@ -94,6 +114,8 @@ const RULES: Record<FieldKey, (a: string, b: string) => FieldStatus> = {
   company_name: compareCompanyName,
   ceo: comparePerson,
   cto: comparePerson,
+  founder: compareFounders,
+  founded: compareFounded,
   company_working: compareWorking,
   address: compareAddress,
   email: compareEmail,

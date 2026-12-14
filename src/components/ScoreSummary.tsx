@@ -9,7 +9,14 @@ function scoreColor(score: number | null) {
 
 export function ScoreSummary({ result }: { result: EnrichmentResult }) {
   const c = result.comparison;
-  const sourceLabel = result.external_source_type === "apollo" ? "Apollo (LinkedIn found)" : "SerpAPI (Google Search fallback)";
+  const sourceLabel =
+    result.external_source_type === "claude"
+      ? "Claude (web search, company site excluded)"
+      : result.external_source_type === "chatgpt"
+        ? "ChatGPT (web search, company site excluded)"
+      : result.external_source_type === "crustdata"
+        ? "Crustdata (LinkedIn found)"
+        : "SerpAPI (Google Search fallback)";
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
