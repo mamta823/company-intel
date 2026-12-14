@@ -80,8 +80,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
       <header className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">CRM · Test harness</p>
-        <h1 className="mt-1 text-2xl font-semibold text-slate-900">Company Intelligence &amp; Data Verification</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Company Intelligence &amp; Data Verification</h1>
         <p className="mt-1 text-sm text-slate-600">
           Enter a company website and pick a crawling method. <strong className="font-medium">Manual</strong>: Firecrawl scans the site, then
           Crustdata (if a LinkedIn page is found) or SerpAPI supplies a second dataset. <strong className="font-medium">Claude</strong>: Claude reads the
